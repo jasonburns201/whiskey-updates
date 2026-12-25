@@ -55,7 +55,7 @@ These commands build from the published project's locked dependencies. The distr
 
 ## Publish a finished update
 
-In the maintainer's Whiskey installation, put the matched `Whiskey.exe`, `vodka.exe`, and build-generated `version.json` in `versions\<version>\`. Run **Publish GitHub update.cmd** and enter that version. It stages the three files in the release repository's `release/` directory and pushes them to `main`. A maintainer working directly in a clone can update those same three files and push the commit instead.
+From the main GTA project folder, double-click **Publish Whiskey to GitHub.cmd**. It picks the highest numbered build from `Whiskey\versions`, validates the launcher and runtime, and copies the matching source from `Whiskey newest` or `Whiskey\updates`. The release checkout is **Whiskey GitHub** in that same GTA folder. To preview without pushing, run `& ".\Publish Whiskey to GitHub.cmd" -CheckOnly` in PowerShell. Maintainers working directly in a standalone clone can still commit the built files under `release/` and push to `main`.
 
 The publishing workflow builds the download manifest, attaches the single Windows entry point, and points it at the executable pair and runtime package in the immutable release tag. The launcher source lives in [installer/main.go](../installer/main.go). To rebuild the single-file downloader from the repository root on Windows with Go installed:
 
