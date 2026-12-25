@@ -2,7 +2,7 @@
 
 **Xbox Series translation layer for Windows x64**, based on VODKA 0.9.1. Whiskey adapts the title's Xbox runtime calls, graphics commands, and shaders to run on a Windows PC with Direct3D 12. You supply the compatible title files and point the launcher at their folder. Compatibility is specific to the target title.
 
-[Download the latest update](https://github.com/jasonburns201/whiskey-updates/releases/latest) · [Browse the 0.2.4 source](source/0.2.4/) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey-updates/issues)
+[Download the latest update](https://github.com/jasonburns201/whiskey-updates/releases/latest) · [Download the 0.2.7 source](source/0.2.7/Whiskey-0.2.7-source.zip) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey-updates/issues)
 
 ## What Whiskey changes
 
@@ -28,7 +28,7 @@ Use this entry point for subsequent launches. Starting the 0.2.4 executable dire
 
 | Component | Windows build |
 | --- | --- |
-| OS and CPU | Windows 10 or 11 x64. The upstream baseline is x86-64-v3 with AVX2. The published 0.2.4 runtime is a tuned build. |
+| OS and CPU | Windows 10 or 11 x64. The upstream baseline is x86-64-v3 with AVX2. The published 0.2.7 runtime is a tuned build. |
 | Graphics | Direct3D 12 with Shader Model 6.6, enhanced barriers, Resource Binding Tier 3, and 32-lane waves. Upstream lists NVIDIA RTX or Radeon RX 6000 and newer with at least 8 GB VRAM. Radeon support is experimental. |
 | Runtime files | Compatible replacement shaders, D3D12 Agility SDK runtime, and WebView2 for the launcher. Optional graphics features require their corresponding runtime libraries. |
 | Game data | Your own compatible Xbox Series title files. Keep them outside the release repository. |

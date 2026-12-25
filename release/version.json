@@ -1,11 +1,12 @@
 ﻿{
-    "version":  "0.2.4",
-    "id":  "8b8de15e161e",
+    "version":  "0.2.7",
+    "id":  "f1af07e0816c",
     "shaders":  "2e23df24e840",
     "notes":  [
-                  "Build and push new versions yourself from the version menu, bottom left. Updating then takes seconds.",
-                  "The PC log measures the processor correctly in every run."
+                  "A little less processor work for every draw and for ray tracing (two proposals to Vodka Continued, by lixonik).",
+                  "Tests now count how often the game asks for the same data again: that decides what comes next against stutters.",
+                  "The Give back empty memory switch is gone: in its test it gave back almost nothing."
               ],
-    "built":  "2026-12-25 11:20",
+    "built":  "2026-12-25 13:51",
     "tuned":  true
 }

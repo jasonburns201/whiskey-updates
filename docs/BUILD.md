@@ -2,6 +2,10 @@
 
 These steps compile the Whiskey 0.2.4 runtime, replacement shaders, and launcher from the 0.2.4 source tree. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
 
+## Get the 0.2.7 source
+
+Extract [Whiskey-0.2.7-source.zip](../source/0.2.7/Whiskey-0.2.7-source.zip) into a writable directory. The SHA-256 of this archive is **213D24ACA841B05298569F85400D50C4E0C05FDDB5BFF70F02A3785C52063360**. Start from the extracted source root for the Cargo commands below.
+
 ## Get the 0.2.4 source
 
 [Download the exact source archive](https://github.com/jasonburns201/whiskey-updates/releases/download/live-51830111830-1/Whiskey-0.2.4-source.zip) and extract it into a writable folder. Its SHA-256 is `BD27CA742D4AA7D0ACD00AEEE979ECA071C03F4398BA59D9146BC5D9C44EF121`. Alternatively, clone this repository and open [source/0.2.4](../source/0.2.4/). Run the build commands below from that directory.
