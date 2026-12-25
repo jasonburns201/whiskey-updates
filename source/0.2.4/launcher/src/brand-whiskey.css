@@ -1,0 +1,47 @@
+/* WHISKEY startup splash: the mark fills from below, like a glass. Runs once while the launcher starts. */
+.boot-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.boot-splash.is-leaving .boot-splash-lockup {
+  transform: scale(1.02);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-splash.is-leaving,
+  .boot-splash.is-leaving .boot-splash-lockup {
+    transition: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boot-splash.is-playing .boot-splash-mark {
+    animation: boot-mark-fill 440ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+  }
+  .boot-splash.is-playing .boot-splash-word {
+    animation: boot-word-rise 260ms 120ms cubic-bezier(0.2, 0.82, 0.22, 1) backwards;
+  }
+  @keyframes boot-mark-fill {
+    from { clip-path: inset(100% 0 0 0 round 24px); }
+    to { clip-path: inset(0 0 0 0 round 24px); }
+  }
+  @keyframes boot-word-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* The PC log on the Logs page. */
+.pc-log { flex: none; display: grid; gap: 10px; margin-bottom: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
+.pc-log-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pc-log-head > div { display: grid; gap: 2px; }
+.pc-log small { color: var(--fg-muted); font-size: 12px; }
+.pc-log small.pc-log-on { color: var(--accent); }
+.pc-log p { margin: 0; color: var(--fg-muted); }
+.pc-log p.pc-log-problem { color: var(--danger, var(--fg)); }
+.pc-log-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.pc-log-tile { display: grid; align-content: start; gap: 2px; min-width: 0; }
+.pc-log-tile strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.pc-log details summary { cursor: pointer; font-weight: 600; }
+.pc-log ul { max-height: 220px; margin: 8px 0 0; padding-inline-start: 18px; overflow: auto; display: grid; gap: 5px; line-height: 1.45; user-select: text; }

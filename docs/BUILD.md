@@ -2,6 +2,10 @@
 
 These steps compile the Whiskey 0.2.4 runtime, replacement shaders, and launcher from the 0.2.4 source tree. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
 
+## Get the 0.2.4 source
+
+[Download the exact source archive](https://github.com/jasonburns201/whiskey-updates/releases/download/live-51830111830-1/Whiskey-0.2.4-source.zip) and extract it into a writable folder. Its SHA-256 is `BD27CA742D4AA7D0ACD00AEEE979ECA071C03F4398BA59D9146BC5D9C44EF121`. Alternatively, clone this repository and open [source/0.2.4](../source/0.2.4/). Run the build commands below from that directory.
+
 ## Install the toolchain
 
 Use an x64 Windows machine with Git, Rust via rustup, Visual Studio Build Tools with **Desktop development with C++** and the Windows SDK, and the x64 DirectX Shader Compiler (`dxc.exe`). The source pins Rust **1.98.1** and the **x86_64-pc-windows-msvc** target. For launcher UI development, install Node.js 24 and pnpm 11. Running the launcher requires the WebView2 Runtime.
