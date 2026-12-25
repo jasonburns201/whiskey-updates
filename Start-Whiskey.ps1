@@ -30,7 +30,7 @@ try {
     $info = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
     # The release channel ships executable updates for this runtime shader set.
     if ($info.shaders -ne '2e23df24e840') { throw 'This release requires a new runtime installation.' }
-    $stage = (New-Item -ItemType Directory (Join-Path $run ([guid]::NewGuid().ToString()))).FullName
+
     $changes = @()
     foreach ($name in 'Whiskey.exe','vodka.exe') {
         $expected = $info.hashes.$name
