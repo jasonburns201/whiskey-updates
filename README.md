@@ -2,7 +2,7 @@
 
 **Xbox Series translation layer for Windows x64**, based on VODKA 0.9.1. Whiskey adapts the title's Xbox runtime calls, graphics commands, and shaders to run on a Windows PC with Direct3D 12. You supply the compatible title files and point the launcher at their folder. Compatibility is specific to the target title.
 
-[Download the latest update](https://github.com/jasonburns201/whiskey-updates/releases/latest) · [Download the 0.2.7 source](source/0.2.7/Whiskey-0.2.7-source.zip) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey-updates/issues)
+[Changelog](CHANGELOG.md) · [Download the latest update](https://github.com/jasonburns201/whiskey-updates/releases/latest) · [Download the 0.2.7 source](source/0.2.7/Whiskey-0.2.7-source.zip) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey-updates/issues)
 
 ## What Whiskey changes
 
