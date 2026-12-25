@@ -1,0 +1,33 @@
+name: Publish Whiskey
+on:
+  push:
+    branches: [main]
+    paths: ['release/**', 'Start-Whiskey.ps1']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: whiskey-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release
+          jq -e '.version | test("^[0-9]+[.][0-9]+[.][0-9]+$")' version.json
+          jq -e '.shaders | test("^[a-f0-9]{12}$")' version.json
+          for file in Whiskey.exe vodka.exe; do
+            test "$(head -c 2 "$file")" = MZ
+          done
+          jq --arg launcher "$(sha256sum Whiskey.exe | cut -d' ' -f1)" --arg core "$(sha256sum vodka.exe | cut -d' ' -f1)" '. + {hashes: {"Whiskey.exe": $launcher, "vodka.exe": $core}}' version.json > live.json
+          tag="live-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "$GITHUB_REPOSITORY" > github-repository.txt
+          jq -r '.notes[]?' version.json > notes.txt
+          gh release create "$tag" Whiskey.exe vodka.exe live.json ../Start-Whiskey.ps1 github-repository.txt --draft --target "$GITHUB_SHA" --title "Whiskey $(jq -r .version version.json)" --notes-file notes.txt
+          gh release edit "$tag" --draft=false --latest
