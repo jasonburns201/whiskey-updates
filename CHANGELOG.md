@@ -1,5 +1,19 @@
 # Whiskey changelog
 
+## 1.0.2
+
+- Download one Windows executable. It fetches and verifies the launcher, core, shaders, and runtime libraries, and checks for WebView2 before opening Whiskey.
+- The launcher and public project credits now use **SoChilla**.
+- GeForce RTX 20 and 30 series cards now fetch drawing data directly by default. In the maintainer's in-run comparison, this produced about 9% more FPS and roughly one-third as many pauses over 100 ms. The setting can be disabled under **Settings → Whiskey → Card reads for itself**.
+
+## 1.0.1
+
+- Introduced direct GPU reads on GeForce RTX 20 and 30 series as an opt-in setting.
+
+## 1.0.0
+
+- Refreshed the profile-guided optimization data and added a build-time check that the tuning profile matches. The game core followed the tested 0.2.7 code.
+
 ## 0.2.7
 
 - Reduced CPU work in draw calls by reusing descriptor-heap lookups. Descriptor copies avoid temporary vector allocations, and ray-tracing scratch and map lookups are batched. These changes adapt lixonik's Vodka Continued proposals #50 and #51.

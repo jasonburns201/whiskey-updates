@@ -1,6 +1,6 @@
 # Build Whiskey on Windows
 
-These steps compile the Whiskey 0.2.4 runtime, replacement shaders, and launcher from the 0.2.4 source tree. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
+These steps compile the Whiskey runtime, replacement shaders, and launcher. For the current release, extract the [1.0.2 source archive](../source/1.0.2/Whiskey-1.0.2-source.zip) and run the commands from its root. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
 
 ## Get the 0.2.7 source
 
@@ -51,10 +51,17 @@ From the source root, run either check independently. Game data is unnecessary f
 .\scripts\check.ps1 -Scope Launcher
 ```
 
-These commands build from the published project's locked dependencies. The distributed 0.2.4 runtime used CPU tuning and profile-guided optimization, so a normal release build can produce a different executable hash.
+These commands build from the published project's locked dependencies. The distributed Windows runtime uses CPU tuning and profile-guided optimization, so a normal release build can produce a different executable hash.
 
 ## Publish a finished update
 
 In the maintainer's Whiskey installation, put the matched `Whiskey.exe`, `vodka.exe`, and build-generated `version.json` in `versions\<version>\`. Run **Publish GitHub update.cmd** and enter that version. It stages the three files in the release repository's `release/` directory and pushes them to `main`. A maintainer working directly in a clone can update those same three files and push the commit instead.
 
-The [publishing workflow](../.github/workflows/publish.yml) computes each binary's SHA-256 digest, uploads the assets to a draft, and publishes the finished release. Check the [Actions run](https://github.com/jasonburns201/whiskey-updates/actions) and the [latest release](https://github.com/jasonburns201/whiskey-updates/releases/latest). The current updater expects shader set `2e23df24e840`. A release that changes shaders also needs a distribution path for the matching shader files.
+The publishing workflow builds the download manifest, attaches the single Windows entry point, and points it at the executable pair and runtime package in the immutable release tag. The launcher source lives in [installer/main.go](../installer/main.go). To rebuild the single-file downloader from the repository root on Windows with Go installed:
+
+```powershell
+go test installer/main.go installer/main_test.go
+go build -trimpath -ldflags "-s -w" -o installer/Whiskey.exe installer/main.go
+```
+
+The shader identifier in `release/version.json` must match the base package in `installer/runtime-base.json`. When changing the runtime package, update its ZIP, member digests and archive digest together. [Publishing workflow](../.github/workflows/publish.yml)
