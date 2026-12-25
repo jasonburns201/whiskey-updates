@@ -1,0 +1,11 @@
+﻿{
+    "version":  "0.2.4",
+    "id":  "8b8de15e161e",
+    "shaders":  "2e23df24e840",
+    "notes":  [
+                  "Build and push new versions yourself from the version menu, bottom left. Updating then takes seconds.",
+                  "The PC log measures the processor correctly in every run."
+              ],
+    "built":  "2026-12-25 11:20",
+    "tuned":  true
+}
