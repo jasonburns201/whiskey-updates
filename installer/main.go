@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-const repository = "jasonburns201/whiskey-updates"
+const repository = "jasonburns201/whiskey"
 const manifestURL = "https://github.com/" + repository + "/releases/latest/download/install.json"
 
 var httpClient = &http.Client{Timeout: 10 * time.Minute}

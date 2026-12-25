@@ -2,7 +2,7 @@
 
 **Xbox Series translation layer for Windows x64**, based on VODKA 0.9.1. Whiskey adapts the title's Xbox runtime calls, graphics commands, and shaders to run on a Windows PC with Direct3D 12. You supply the compatible title files and point the launcher at their folder. Compatibility is specific to the target title.
 
-[Changelog](CHANGELOG.md) · [Download Whiskey.exe for Windows](https://github.com/jasonburns201/whiskey-updates/releases/latest/download/Whiskey.exe) · [Download the 1.0.2 source](source/1.0.2/Whiskey-1.0.2-source.zip) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey-updates/issues)
+[Changelog](CHANGELOG.md) · [Download Whiskey.exe for Windows](https://github.com/jasonburns201/whiskey/releases/latest/download/Whiskey.exe) · [Download the 1.0.2 source](source/1.0.2/Whiskey-1.0.2-source.zip) · [Build on Windows](docs/BUILD.md) · [Report an issue](https://github.com/jasonburns201/whiskey/issues)
 
 ## What Whiskey changes
 
@@ -12,7 +12,7 @@
 
 ## Install and launch
 
-1. Download **[Whiskey.exe](https://github.com/jasonburns201/whiskey-updates/releases/latest/download/Whiskey.exe)** and double-click it.
+1. Download **[Whiskey.exe](https://github.com/jasonburns201/whiskey/releases/latest/download/Whiskey.exe)** and double-click it.
 2. On first launch, Whiskey downloads the launcher, the runtime (`vodka.exe`), compiled replacement shaders, Direct3D 12 Agility, and SDL3. It checks each file against the release manifest and installs Microsoft WebView2 if needed.
 3. Choose your compatible title folder in the launcher. Its runtime manager handles the optional components for your graphics card.
 

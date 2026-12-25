@@ -8,7 +8,7 @@ Extract [Whiskey-0.2.7-source.zip](../source/0.2.7/Whiskey-0.2.7-source.zip) int
 
 ## Get the 0.2.4 source
 
-[Download the exact source archive](https://github.com/jasonburns201/whiskey-updates/releases/download/live-51830111830-1/Whiskey-0.2.4-source.zip) and extract it into a writable folder. Its SHA-256 is `BD27CA742D4AA7D0ACD00AEEE979ECA071C03F4398BA59D9146BC5D9C44EF121`. Alternatively, clone this repository and open [source/0.2.4](../source/0.2.4/). Run the build commands below from that directory.
+[Download the exact source archive](https://github.com/jasonburns201/whiskey/releases/download/live-51830111830-1/Whiskey-0.2.4-source.zip) and extract it into a writable folder. Its SHA-256 is `BD27CA742D4AA7D0ACD00AEEE979ECA071C03F4398BA59D9146BC5D9C44EF121`. Alternatively, clone this repository and open [source/0.2.4](../source/0.2.4/). Run the build commands below from that directory.
 
 ## Install the toolchain
 
