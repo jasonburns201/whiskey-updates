@@ -38,11 +38,11 @@ Latest completed **virage-reference** run matching the released runtime's SHA-25
 | ---: | ---: | ---: | ---: | ---: |
 | **19.0** | **19.5** | **9.4** | 80.3 ms | 95.3 ms |
 
-**Test settings:** NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
+**Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 12 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 13 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>

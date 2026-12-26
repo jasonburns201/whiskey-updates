@@ -20,6 +20,17 @@ $runs = @(foreach ($file in Get-ChildItem $results -Recurse -Filter run.json -Fi
     }
 })
 $selected = $runs | Sort-Object time -Descending | Select-Object -First 1
+$logs = Join-Path $Project 'Whiskey/logs'
+$pcLogs = @(Get-ChildItem $logs -File -Filter 'pc-*.txt' -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
+$cpuPrefix = ''
+foreach ($log in $pcLogs) {
+    $header = @(Get-Content -LiteralPath $log.FullName -TotalCount 4)
+    if ($header.Count -lt 3 -or !$header[0].StartsWith("Whiskey $Version PC log,")) { continue }
+    if ($header[2] -match '^Processor: (.+), (\d+) threads\s*$') {
+        $cpuPrefix = "$($Matches[1]) ($($Matches[2]) threads), "
+        break
+    }
+}
 $lines = New-Object 'System.Collections.Generic.List[string]'
 $lines.Add("# Whiskey $Version benchmark")
 $lines.Add('')
@@ -43,7 +54,7 @@ if ($selected) {
     $vrfile = Get-ChildItem $selected.dir.FullName -Recurse -Filter vram-observed.json -File | Select-Object -First 1
     if ($vrfile) {
         $v = [IO.File]::ReadAllText($vrfile.FullName) | ConvertFrom-Json
-        $lines.Add("**Test settings:** $($v.gpu), $($v.resolution), $($v.console), $($v.upscaler) $($v.upscalerMode), frame generation $($v.frameGeneration).")
+        $lines.Add("**Test settings:** ${cpuPrefix}$($v.gpu), $($v.resolution), $($v.console), $($v.upscaler) $($v.upscalerMode), frame generation $($v.frameGeneration).")
     }
     $lines.Add('<!-- overview:end -->')
     $lines.Add('')
@@ -62,8 +73,8 @@ if ($selected) {
     $lines.Add('No completed benchmark matching this release binary was found in the saved results.')
     $lines.Add('<!-- overview:end -->')
 }
-$logs = Join-Path $Project 'Whiskey/logs'
-foreach ($f in (Get-ChildItem $logs -File -Filter 'pc-*.txt' -ErrorAction SilentlyContinue | Sort-Object Name -Descending)) {
+
+foreach ($f in $pcLogs) {
     $text = [IO.File]::ReadAllText($f.FullName)
     $match = [regex]::Match($text, ('(?m)^Whiskey ' + [regex]::Escape($Version) + ' PC log, started ([0-9-]+ [0-9:]+)'))
     if (!$match.Success -or $text -notmatch '(?m)^Recorded (\d+) minutes?, one measurement every (\d+) seconds?') { continue }

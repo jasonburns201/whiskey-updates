@@ -6,7 +6,7 @@ Latest completed **virage-reference** run matching the released runtime's SHA-25
 | ---: | ---: | ---: | ---: | ---: |
 | **19.0** | **19.5** | **9.4** | 80.3 ms | 95.3 ms |
 
-**Test settings:** NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
+**Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
 <!-- overview:end -->
 
 Across 8,541 timed frames: median frame time **51.3 ms**. Equal-weight average of pass FPS: **20.3 FPS**. Median FPS is 1,000 divided by median frame time in milliseconds. The 1% low uses 1,000 divided by the mean frame time of the slowest 1% of frames, rounded up to a whole frame.
