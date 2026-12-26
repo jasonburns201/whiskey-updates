@@ -31,6 +31,7 @@ $base = Read-JsonFile (Join-Path $repo 'installer\runtime-base.json')
 if ($meta.version -ne $Version -or $meta.shaders -ne $base.shaders) { throw 'Build metadata or runtime shader set does not match.' }
 if ((Invoke-Git branch --show-current) -ne 'main') { throw 'Switch the Whiskey GitHub checkout to main first.' }
 $origin = Invoke-Git remote get-url origin
+if (!$CheckOnly) { Invoke-Git pull --ff-only origin main }
 $previous = Read-JsonFile (Join-Path $repo 'release\version.json')
 if ([version]$Version -lt [version]$previous.version) { throw "The selected build is older than $($previous.version)." }
 
@@ -78,7 +79,8 @@ foreach ($path in $changed) {
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent $target))
     Copy-Item -LiteralPath $payload[$path] -Destination $target -Force
 }
-$paths = @($payload.Keys)
+& (Join-Path $repo 'docs\Update-Readme.ps1') -LocalProject $gta
+$paths = @($payload.Keys) + @('README.md','docs/testing-stats.json')
 Invoke-Git add -- @paths
 & git -C $repo diff --cached --quiet -- @paths
 if ($LASTEXITCODE -eq 1) { Invoke-Git commit --only -m "Publish Whiskey $Version" -- @paths }

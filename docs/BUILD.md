@@ -65,3 +65,8 @@ go build -trimpath -ldflags "-s -w" -o installer/Whiskey.exe installer/main.go
 ```
 
 The shader identifier in `release/version.json` must match the base package in `installer/runtime-base.json`. When changing the runtime package, update its ZIP, member digests and archive digest together. [Publishing workflow](../.github/workflows/publish.yml)
+### Latest-update notes and project statistics
+
+For each build, put the new feature bullets under a version heading such as `## 1.0.5` in the source archive's `WHISKEY.md` or Whiskey `README.md`. The publisher uses that version's section for both the repository homepage and the GitHub release. If the source has no matching section, it uses the matching changelog entry, then the build's release notes. Earlier versions stay in the changelog.
+
+The desktop publisher counts numbered local builds with metadata and frame captures containing positive frame-time samples. Only the totals go to GitHub. Direct GitHub uploads reuse the last local testing totals and recount the compiled shaders from the runtime manifest.
