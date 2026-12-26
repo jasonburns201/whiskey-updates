@@ -1,6 +1,6 @@
 # Build Whiskey on Windows
 
-These steps compile the Whiskey runtime, replacement shaders, and launcher. For the current release, extract the [1.0.2 source archive](../source/1.0.2/Whiskey-1.0.2-source.zip) and run the commands from its root. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
+These steps compile the Whiskey runtime, replacement shaders, and launcher. For the current release, extract the [1.0.4 source archive](../source/1.0.4/Whiskey-1.0.4-source.zip) and run the commands from its root. The GitHub release workflow publishes executables that a maintainer has already built. Running that workflow alone does not compile Rust or HLSL.
 
 ## Get the 0.2.7 source
 

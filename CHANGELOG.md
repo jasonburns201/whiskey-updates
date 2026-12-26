@@ -1,5 +1,15 @@
 # Whiskey changelog
 
+## 1.0.4
+
+- A dedicated worker batches small draw-data pieces into larger chunks. Previously, the frame waited on this work, which the build notes put at about 2 ms per frame.
+- The worker preserves the draw data byte for byte, retaining the 1.0.3 flicker fix.
+
+## 1.0.3
+
+- On GeForce RTX 20 and 30 series cards, Whiskey copies small draw data and reserves direct GPU reads for large pieces to address flicker.
+- If the game modifies data before the GPU reads it, Whiskey falls back to copying that piece.
+
 ## 1.0.2
 
 - Download one Windows executable. It fetches and verifies the launcher, core, shaders, and runtime libraries, and checks for WebView2 before opening Whiskey.
