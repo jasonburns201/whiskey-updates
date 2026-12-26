@@ -69,4 +69,4 @@ The shader identifier in `release/version.json` must match the base package in `
 
 For each build, put the new feature bullets under a version heading such as `## 1.0.5` in the source archive's `WHISKEY.md` or Whiskey `README.md`. The publisher uses that version's section for both the repository homepage and the GitHub release. If the source has no matching section, it uses the matching changelog entry, then the build's release notes. Earlier versions stay in the changelog.
 
-The desktop publisher counts numbered local builds with metadata and frame captures containing positive frame-time samples. Only the totals go to GitHub. Direct GitHub uploads reuse the last local testing totals and recount the compiled shaders from the runtime manifest.
+The desktop publisher selects the newest completed benchmark whose core hash matches the release executable, and separately summarizes the latest completed PC log for that version. It publishes aggregate performance and hardware measurements. Direct GitHub uploads show results as pending until a matching local report is available.

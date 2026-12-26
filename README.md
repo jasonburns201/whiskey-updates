@@ -30,13 +30,19 @@ Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Br
 Already using the older PowerShell updater? Close Whiskey and place the downloaded executable one level above your existing `run` folder to update in place.
 
 <!-- whiskey:stats:start -->
-## Development in numbers
+## Benchmark performance
 
-| Versioned local builds | Frame-timing captures | Recorded frame times | Compiled shaders shipped |
-| ---: | ---: | ---: | ---: |
-| **12** | **17** | **134,331** | **111** |
+Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-26 04:33 UTC.
 
-Build and timing totals come from the maintainer's saved work. Each capture contains positive frame-time measurements; multiple captures can belong to the same build. The shader count comes from the current Windows runtime package.
+| Average FPS | Median FPS | 1% low FPS | P95 frame time | P99 frame time |
+| ---: | ---: | ---: | ---: | ---: |
+| **19.0** | **19.5** | **9.4** | 80.3 ms | 95.3 ms |
+
+**Test settings:** NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
+
+[Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
+
+**Development totals:** 12 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>

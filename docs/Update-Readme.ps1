@@ -54,24 +54,8 @@ if ($LocalProject) {
         $builds = @(Get-ChildItem -LiteralPath $versions -Directory | Where-Object {
             $_.Name -match '^\d+\.\d+\.\d+$' -and (Test-Path -LiteralPath (Join-Path $_.FullName 'version.json'))
         }).Count
-        $samples = [long]0
-        $captures = 0
-        foreach ($csv in (Get-ChildItem -LiteralPath $results -Filter frames.csv -File -Recurse)) {
-            $reader = [IO.File]::OpenText($csv.FullName)
-            try {
-                $header = $reader.ReadLine()
-                if (!$header) { continue }
-                $index = [array]::IndexOf($header.Split(','), 'frametime_ms')
-                if ($index -lt 0) { continue }
-                $count = 0
-                while ($null -ne ($row = $reader.ReadLine())) {
-                    $fields = $row.Split(',')
-                    if ($index -lt $fields.Length -and $fields[$index] -match '^\d+(?:\.\d+)?$' -and [double]::Parse($fields[$index],[cultureinfo]::InvariantCulture) -gt 0) { $count++ }
-                }
-                if ($count) { $captures++; $samples += $count }
-            } finally { $reader.Dispose() }
-        }
-        Write-Text $statsPath (([ordered]@{ builds=$builds; captures=$captures; frameSamples=$samples } | ConvertTo-Json) + "`n")
+        & (Join-Path $PSScriptRoot 'Measure-Benchmark.ps1') -Project $LocalProject -Root $root -Version $version
+        Write-Text $statsPath (([ordered]@{ builds=$builds } | ConvertTo-Json) + "`n")
     }
 }
 $stats = Load-Json 'docs/testing-stats.json'
@@ -79,14 +63,18 @@ $runtime = Load-Json 'installer/runtime-base.json'
 $shaders = @($runtime.members.psobject.Properties.Name | Where-Object { $_ -like 'shader-replace/*.dxil' }).Count
 $sourceLink = if (Test-Path -LiteralPath (Join-Path $root $archive)) { " · [Source for $version]($archive)" } else { '' }
 $release = "## What's new in $version`n`n" + ($notes -join "`n") + "`n`n[Earlier changes](CHANGELOG.md)$sourceLink"
+$report = [IO.File]::ReadAllText((Join-Path $root 'docs/BENCHMARK.md'))
+$overview = if ($report.StartsWith("# Whiskey $version benchmark`n")) {
+    (($report -split '<!-- overview:end -->',2)[0] -replace '^#[^\n]*\n','').Trim()
+} else { 'Benchmark results for this release are pending.' }
 $metrics = @"
-## Development in numbers
+## Benchmark performance
 
-| Versioned local builds | Frame-timing captures | Recorded frame times | Compiled shaders shipped |
-| ---: | ---: | ---: | ---: |
-| **$($stats.builds)** | **$($stats.captures)** | **$(([long]$stats.frameSamples).ToString('N0',[cultureinfo]::InvariantCulture))** | **$shaders** |
+$overview
 
-Build and timing totals come from the maintainer's saved work. Each capture contains positive frame-time measurements; multiple captures can belong to the same build. The shader count comes from the current Windows runtime package.
+[Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
+
+**Development totals:** $($stats.builds) versioned local builds · $shaders compiled shaders in the runtime package.
 "@
 $path = Join-Path $root 'README.md'
 $text = [IO.File]::ReadAllText($path)
