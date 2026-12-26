@@ -1,13 +1,11 @@
-{
-  "version": "1.0.2",
-  "id": "084fceda82cd",
-  "shaders": "2e23df24e840",
-  "notes": [
-    "Whiskey by SoChilla now installs from a single Whiskey.exe, including the launcher, runtime, shaders, and required libraries.",
-    "On GeForce RTX 20 and 30 cards the graphics card now fetches the data for each picture itself, and the processor no longer copies it. In its test, turned on and off within one run: about 9% more fps, and a third as many pauses over 0.1 seconds.",
-    "Settings, Whiskey, Card reads for itself turns it off.",
-    "Since 0.2.7: 1.0.0 refreshed profile-guided optimization and added a check for stale training profiles. 1.0.1 introduced opt-in direct GPU reads, now enabled by default on supported cards."
-  ],
-  "built": "2026-12-25 16:19",
-  "tuned": true
+﻿{
+    "version":  "1.0.4",
+    "id":  "3f487a925aa4",
+    "shaders":  "2e23df24e840",
+    "notes":  [
+                  "The ten thousand tiny drawing pieces of every picture are packed into bigger chunks by a thread of their own, so the picture no longer waits for that (about 2 ms a picture before).",
+                  "Same bytes as before: the fix for the flickering from 1.0.3 stays as it is."
+              ],
+    "built":  "2026-12-25 21:22",
+    "tuned":  true
 }
